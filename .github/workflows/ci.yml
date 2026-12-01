@@ -17,6 +17,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate HTML
-        run: npx --yes html-validate@11 index.html
+        run: npx --yes html-validate@11 *.html
       - name: Check local links and anchors
         run: python scripts/check_links.py

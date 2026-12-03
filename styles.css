@@ -418,3 +418,19 @@ h2 {
 .case-study section p {
   line-height: 1.65;
 }
+
+.case-study .shot {
+  margin: 24px 0 8px;
+}
+
+.case-study .shot img {
+  width: 100%;
+  height: auto;
+  border: 2px solid currentColor;
+}
+
+.case-study .shot figcaption {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}

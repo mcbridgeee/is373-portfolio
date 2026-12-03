@@ -77,6 +77,15 @@
           transcripts don't mention this" instead of guessing. only therapists
           on a client's care team can read that client's transcripts.
         </p>
+        <figure class="shot">
+          <img src="images/throughline-traced-answer.webp" width="1100" height="1047" loading="lazy"
+            alt="Throughline's public sample answer to 'has the client talked about trouble sleeping?'. Each sentence ends in a citation such as S02-C002, and below the answer the cited session 6 passage is shown word for word, marked used in answer." />
+          <figcaption>
+            the public sample answer, written by the hosted app on december 3.
+            each citation links to the passage it came from, so "up until
+            3 a.m." can be traced to session 2.
+          </figcaption>
+        </figure>
       </section>
 
       <section aria-labelledby="decisions">
@@ -124,9 +133,16 @@
           cited passages, and the app now warns when a sentence names a session
           or number that its citation doesn't contain.
         </p>
-        <p class="placeholder">
-          six-question evaluation with a by-hand claim check: in progress
-          (december 2026).
+        <p>
+          after that change i reran all six test questions on the hosted app
+          on december 3 and read every cited sentence against its passage.
+          with 5 passages, 9 of 11 cited sentences held up. the two misses had
+          no number or session in them, so the new warning can't catch them.
+          with 10 passages, retrieval found 17 of the 18 sessions the answers
+          should draw on, up from 13, but three of six answers timed out on the
+          free model tier, so the app stays at 8. restarting the server kept all six sessions with no
+          duplicates. the full results are in the
+          <a href="https://github.com/mcbridgeee/is373-rag-app/tree/main/evaluation/2026-12-03">evaluation folder</a>.
         </p>
       </section>
 

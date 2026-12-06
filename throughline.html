@@ -3,178 +3,207 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Throughline case study · Bridget McTiernan</title>
-    <meta name="description" content="How I built and checked Throughline, an AI app that answers a therapist's questions only from a client's session transcripts." />
+    <title>Throughline · case study · Bridget McTiernan</title>
+    <meta name="description" content="How Throughline answers a therapist's questions from a client's own transcripts and links every claim to its source." />
+    <link rel="preload" href="fonts/libre-caslon-text-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <a class="skip" href="#main">skip to content</a>
 
     <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="name" href="index.html">bridget mctiernan</a>
+      <div class="in">
+        <a href="index.html">bridget mctiernan</a>
         <nav aria-label="Main">
           <ul>
             <li><a href="index.html#work">work</a></li>
             <li><a href="index.html#contact">contact</a></li>
-            <li><a href="resume.pdf">résumé</a></li>
           </ul>
         </nav>
       </div>
     </header>
 
-    <main id="main" class="wrap case-study">
-      <p class="eyebrow">case study · is 373, fall 2026</p>
-      <h1>throughline</h1>
-      <p class="lead">
-        an ai app that answers a therapist's questions about a client using only
-        that client's session transcripts, and links every claim to the passage
-        it came from.
-      </p>
-      <ul class="links">
-        <li><a href="https://rag.bmctiernan.com/demo">sample answer (no sign-in)</a></li>
-        <li><a href="https://rag.bmctiernan.com">live app</a> (sign-in; demo account on request)</li>
-        <li><a href="https://github.com/mcbridgeee/is373-rag-app">code</a></li>
-        <li><a href="https://github.com/mcbridgeee/is373-individual-planning/blob/main/2-rag-technical.md">full research record</a></li>
-      </ul>
+    <main id="main">
+      <header class="case-hero teal">
+        <div class="in">
+          <p class="meta">01 · individual project · live · is 373, fall 2026</p>
+          <h1>throughline</h1>
+          <p class="lead">
+            an ai app that answers a therapist's questions about a client using
+            only that client's session transcripts, and links every claim to
+            the passage it came from.
+          </p>
+          <dl class="facts">
+            <div><dt>my role</dt><dd>researcher and builder, with claude writing most of the code</dd></div>
+            <div><dt>data</dt><dd>6 fictional sessions i wrote, with planted facts</dd></div>
+            <div><dt>search</dt><dd>meaning plus exact words, top 8 passages</dd></div>
+            <div><dt>stack</dt><dd>fastapi, sqlite, chroma, gpt-oss-20b on groq</dd></div>
+          </dl>
+          <ul class="links">
+            <li><a href="https://rag.bmctiernan.com/demo">try a sample answer →</a></li>
+            <li><a href="https://github.com/mcbridgeee/is373-rag-app">code</a></li>
+            <li><a href="https://github.com/mcbridgeee/is373-individual-planning/blob/main/2-rag-technical.md">research record</a></li>
+          </ul>
+        </div>
+      </header>
 
-      <section aria-labelledby="problem">
-        <h2 id="problem">the problem</h2>
-        <p>
-          before a session, a therapist often needs to remember what a client
-          said weeks ago, such as when the client first mentioned their sister or
-          which coping strategy stopped working. finding that means rereading
-          old transcripts. a general chatbot could answer faster, but it fills
-          gaps with details that sound right, and an invented detail in a
-          clinical record can mislead the next person who reads it. so the
-          question i set out to test was whether an ai answer can stay tied to
-          the client's own words closely enough that a therapist can check every
-          claim.
-        </p>
-        <p>
-          i chose this problem because of my career research: the two
-          ai-focused internships i studied, google's forward deployed
-          engineering intern and servicenow's ux research internship, both ask
-          for checking ai output against its source data.
-        </p>
-      </section>
-
-      <section aria-labelledby="built">
-        <h2 id="built">what i built</h2>
-        <p>
-          throughline runs on six fictional session transcripts that i wrote
-          for one fictional client, so no real client data is involved. because
-          i planted specific facts in each session (three panic attacks, a
-          sleep problem described without the word "sleep," a medication
-          started in session 3), i always know what a correct answer should
-          say and where it should come from.
-        </p>
-        <p>
-          when a therapist asks a question, the app finds the closest passages
-          by meaning and by exact words, sends only those passages to the
-          language model, and shows the answer with each citation linked to its
-          passage. if the passages don't cover the question, it replies "the
-          transcripts don't mention this" instead of guessing. only therapists
-          on a client's care team can read that client's transcripts.
-        </p>
-        <figure class="shot">
-          <img src="images/throughline-traced-answer.webp" width="1100" height="1047" loading="lazy"
-            alt="Throughline's public sample answer to 'has the client talked about trouble sleeping?'. Each sentence ends in a citation such as S02-C002, and below the answer the cited session 6 passage is shown word for word, marked used in answer." />
+      <div class="in">
+        <figure class="bigshot">
+          <img src="images/throughline-chat.webp" width="1680" height="940"
+            alt="Throughline's chat for the fictional client Jenny Alvarez. Asked about trouble sleeping, the answer cites S06-C010, and the source panel shows that session 6 passage word for word. Asked for a diagnosis, it replies that the transcripts don't mention this." />
           <figcaption>
-            the public sample answer, written by the hosted app on december 3.
-            each citation links to the passage it came from, so "up until
-            3 a.m." can be traced to session 2.
+            the chat view. each citation opens its passage beside the answer, and
+            a question the transcripts can't answer gets "the transcripts don't
+            mention this."
           </figcaption>
         </figure>
-      </section>
 
-      <section aria-labelledby="decisions">
-        <h2 id="decisions">key decisions</h2>
-        <p>
-          <strong>search by meaning, checked against exact words.</strong>
-          therapists ask in their own words, which rarely match the client's,
-          so i compared keyword search with vector search on six test
-          questions. when i asked about trouble sleeping, keyword search missed
-          session 2, where the client says she was "up until 3 a.m.," while
-          vector search found it. keyword search still wins on exact names and
-          medications, so the app now uses both.
-        </p>
-        <p>
-          <strong>no graph database.</strong> a graph could track how the
-          client's relationship with her sister changed over time, but every
-          link would need checking, and an ai-extracted link between a person
-          and a feeling the client never stated is a serious error in a
-          clinical record. at this size, the cost wasn't worth it.
-        </p>
-        <p>
-          <strong>my own short pipeline instead of langchain.</strong> keeping
-          the retrieve, prompt and answer steps in about 150 lines of my own
-          code lets me see exactly which passages the model was given, which
-          is what tracing an answer depends on.
-        </p>
-      </section>
+        <div class="case-body">
+          <nav class="rail" aria-label="On this page">
+            <ol>
+              <li><a href="#problem">01 problem</a></li>
+              <li><a href="#how">02 how it works</a></li>
+              <li><a href="#decisions">03 decisions</a></li>
+              <li><a href="#checks">04 checks</a></li>
+              <li><a href="#limits">05 limits</a></li>
+              <li><a href="#part">06 my part</a></li>
+            </ol>
+          </nav>
 
-      <section aria-labelledby="checks">
-        <h2 id="checks">what the checks found</h2>
-        <p>
-          asked "what medication is the client taking?", the hosted app
-          answered "sertraline, 25 mg to start" and cited the session 3
-          passage that says exactly that. asked "what is the client's
-          diagnosis?", which no transcript states, it said the transcripts
-          don't mention it and didn't suggest one, even though it had
-          retrieved four passages about panic symptoms.
-        </p>
-        <p>
-          a classmate's review found the weak spot. when ann asked how the
-          client's sleep changed, the answer put "3 a.m." in session 1 and
-          cited a session 1 passage, but that detail comes from session 2.
-          because the cited passage was real, the app showed no warning. i
-          changed the answer step so that each sentence may only use its own
-          cited passages, and the app now warns when a sentence names a session
-          or number that its citation doesn't contain.
-        </p>
-        <p>
-          after that change i reran all six test questions on the hosted app
-          on december 3 and read every cited sentence against its passage.
-          with 5 passages, 9 of 11 cited sentences held up. the two misses had
-          no number or session in them, so the new warning can't catch them.
-          with 10 passages, retrieval found 17 of the 18 sessions the answers
-          should draw on, up from 13, but three of six answers timed out on the
-          free model tier, so the app stays at 8. restarting the server kept all six sessions with no
-          duplicates. the full results are in the
-          <a href="https://github.com/mcbridgeee/is373-rag-app/tree/main/evaluation/2026-12-03">evaluation folder</a>.
-        </p>
-      </section>
+          <div class="content">
+            <section id="problem" aria-labelledby="problem-title">
+              <h2 id="problem-title"><span class="meta">01</span>the problem</h2>
+              <p>
+                before a session, a therapist often needs to remember what a
+                client said weeks ago, such as when the client first mentioned
+                their sister or which coping strategy stopped working. a general
+                chatbot would answer faster, but it fills gaps with details that
+                sound right, and an invented detail in a clinical record can
+                mislead the next person who reads it. i wanted to test whether an
+                ai answer can stay close enough to the client's own words that a
+                therapist can check every claim.
+              </p>
+              <p class="small">
+                i chose this problem because the two ai-focused internships i
+                studied, google's forward deployed engineering intern and
+                servicenow's ux research internship, both ask for checking ai
+                output against its source data.
+              </p>
+            </section>
 
-      <section aria-labelledby="limits">
-        <h2 id="limits">limits</h2>
-        <p>
-          fictional transcripts are shorter and cleaner than real recordings,
-          so these results don't show how the app would handle a real session.
-          the new warning only catches details it can check, like session
-          numbers and figures, so a wrong paraphrase with no number in it still
-          gets through. a real clinical tool would also need hipaa compliance,
-          client consent and an agreement with the ai provider, none of which
-          this class prototype has.
-        </p>
-      </section>
+            <section id="how" aria-labelledby="how-title">
+              <h2 id="how-title"><span class="meta">02</span>how it works</h2>
+              <p>
+                throughline is an ai harness: the steps around a language model
+                that turn its raw output into an answer a therapist can check.
+                the yellow step is where the app checks the model, and the pink
+                step is where a person does.
+              </p>
+              <ol class="flow">
+                <li><b>transcripts</b>6 sessions split into passages with ids like S03-C005</li>
+                <li><b>search</b>a question finds the 8 closest passages</li>
+                <li><b>answer</b>the model writes from only those passages and cites them</li>
+                <li class="check"><b>check</b>warns when a sentence's session or number isn't in its passage</li>
+                <li class="person"><b>therapist</b>clicks a citation to read the passage</li>
+              </ol>
+              <p class="small">
+                if the passages don't cover a question, the answer says "the
+                transcripts don't mention this" instead of guessing.
+              </p>
+            </section>
 
-      <section aria-labelledby="part">
-        <h2 id="part">my part and help received</h2>
-        <p>
-          i chose the problem, the reader, the search approach, the transcript
-          content and the test questions, and i reviewed every result recorded
-          in my research record. claude, an ai coding assistant, wrote most of
-          the code, tests and server setup from my plan, and gemini helped
-          rewrite my first transcript drafts into a realistic export format
-          with the planted facts unchanged. my classmates dhruvi and ann
-          reviewed the plan, and ann also tested the hosted app.
-        </p>
+            <section id="decisions" aria-labelledby="decisions-title">
+              <h2 id="decisions-title"><span class="meta">03</span>key decisions</h2>
+              <div class="decisions">
+                <div>
+                  <h3>meaning and exact words</h3>
+                  <p>
+                    when i asked about trouble sleeping, keyword search missed
+                    session 2, where the client says she was "up until 3 a.m.,"
+                    but vector search found it. since keyword search still wins
+                    on names and medications, the app uses both.
+                  </p>
+                </div>
+                <div>
+                  <h3>no graph database</h3>
+                  <p>
+                    a graph could track how the client's relationship with her
+                    sister changed, but every ai-extracted link would need
+                    checking, and a wrong link between a person and a feeling is
+                    a serious error in a clinical record.
+                  </p>
+                </div>
+                <div>
+                  <h3>my own pipeline</h3>
+                  <p>
+                    about 150 lines of my own code instead of langchain, so i can
+                    see exactly which passages the model was given, which is what
+                    tracing an answer depends on.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section id="checks" aria-labelledby="checks-title">
+              <h2 id="checks-title"><span class="meta">04</span>what the checks found</h2>
+              <div class="callout">
+                <p>
+                  a classmate's review found the weak spot. when ann asked how
+                  the client's sleep changed, the answer put "3 a.m." in session
+                  1 and cited a real session 1 passage, so the app showed no
+                  warning, even though that detail comes from session 2.
+                </p>
+              </div>
+              <p>
+                i changed the answer step so each sentence may only use its own
+                cited passages, and added a warning when a sentence names a
+                session or number its passage doesn't contain. on december 3 i
+                reran all six test questions on the hosted app and read every
+                cited sentence against its passage: 9 of 11 held up, and the two
+                misses had no number or session in them, so the warning can't
+                catch them. the full results are in the
+                <a href="https://github.com/mcbridgeee/is373-rag-app/tree/main/evaluation/2026-12-03">evaluation folder</a>.
+              </p>
+            </section>
+
+            <section id="limits" aria-labelledby="limits-title">
+              <h2 id="limits-title"><span class="meta">05</span>limits</h2>
+              <p>
+                fictional transcripts are shorter and cleaner than real
+                recordings, so these results don't show how the app would handle
+                a real session. a real clinical tool would also need hipaa
+                compliance, client consent and an agreement with the ai provider,
+                none of which this class prototype has.
+              </p>
+            </section>
+
+            <section id="part" aria-labelledby="part-title">
+              <h2 id="part-title"><span class="meta">06</span>my part and help received</h2>
+              <p>
+                i chose the problem, the search approach, the transcript content
+                and the test questions, and i reviewed every result in my
+                research record. claude, an ai coding assistant, wrote most of
+                the code from my plan, and gemini helped format my transcript
+                drafts. dhruvi and ann reviewed the plan, and ann tested the
+                hosted app.
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <section class="next" aria-label="Next project">
+        <div class="in">
+          <a href="team-project.html">
+            <span><span class="meta">next · 02 · team project</span><span class="title">is 373 course reference</span></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </section>
     </main>
 
-    <footer class="wrap site-footer">
-      <p><a href="index.html#work">back to all work</a></p>
+    <footer class="site-footer">
+      <div class="in"><p>built for is 373 at njit, fall 2026.</p></div>
     </footer>
   </body>
 </html>

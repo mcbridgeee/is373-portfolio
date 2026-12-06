@@ -1,0 +1,26 @@
+name: Message or résumé request
+description: Ask Bridget a question or request her résumé.
+title: "Contact: "
+labels: ["contact"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reaching out. This issue is **public**, so please don't include your email address or phone number. I'll reply here, or you can message me on [LinkedIn](https://www.linkedin.com/in/bridget-mctiernan/).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this about?
+      options:
+        - A question about my work
+        - Résumé request
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: Your message
+      description: Who you are and what you'd like to know.
+    validations:
+      required: true

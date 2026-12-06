@@ -1,10 +1,10 @@
 # Portfolio (IS 373 Deliverable 1)
 
-My class portfolio for IS 373 at NJIT: a single static page with my introduction, target direction (UX research on AI products), my featured projects and contact links.
+My class portfolio for IS 373 at NJIT: a static home page plus a case study for each class project (Throughline and the team course reference), each with a link to try it and a link to the code. Contact goes through LinkedIn or a GitHub issue form, so no email address or résumé is posted on the site.
 
 - **Live site:** published with GitHub Pages from `main`
 - **Planning record:** [is373-individual-planning, section 1](https://github.com/mcbridgeee/is373-individual-planning/blob/main/1-portfolio-career.md)
-- **Status:** Build stage. The two featured case studies (Throughline and the group project) are labeled in progress on the page.
+- **Status:** Final demo version. Both projects are live and linked from the home page.
 
 ## Why a static page
 

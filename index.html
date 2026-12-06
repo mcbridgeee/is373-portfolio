@@ -3,179 +3,177 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Bridget McTiernan · UX research</title>
-    <meta
-      name="description"
-      content="Bridget McTiernan, HCI student at NJIT focused on UX research for AI products."
-    />
+    <title>Bridget McTiernan · UX research for AI products</title>
+    <meta name="description" content="Bridget McTiernan, HCI student at NJIT focused on UX research for AI products." />
+    <link rel="preload" href="fonts/libre-caslon-text-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <a class="skip" href="#main">skip to content</a>
 
     <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="name" href="#top">bridget mctiernan</a>
+      <div class="in">
+        <a href="#main">bridget mctiernan</a>
         <nav aria-label="Main">
           <ul>
             <li><a href="#work">work</a></li>
             <li><a href="#contact">contact</a></li>
-            <li><a href="resume.pdf">résumé</a></li>
           </ul>
         </nav>
       </div>
     </header>
 
     <main id="main">
-      <section class="intro wrap" id="top" aria-labelledby="intro-title">
-        <div class="intro-text">
-          <p class="eyebrow">ux research for ai products</p>
-          <h1 id="intro-title">hi, i'm bridget.</h1>
-          <p class="lead">
-            i'm a ux researcher studying human-computer interaction at njit, and
-            i want to research ai products: how people use them, when they
-            trust them, and whether their answers hold up against the evidence.
-          </p>
-          <p>
-            my background is in psychology, which is why my work starts with
-            people. i've run diary studies at njit, worked on navigation and
-            vendor usability at asapp healthcare, and designed and built an
-            ai-assisted research dashboard during my ux research internship at
-            fiserv. i graduate in december 2027.
-          </p>
-          <p class="actions">
-            <a class="button" href="#work">see my work</a>
-            <a class="button secondary" href="#contact">get in touch</a>
-          </p>
+      <section class="hero" aria-labelledby="intro-title">
+        <div class="in">
+          <h1 id="intro-title">ux research for ai products.</h1>
+          <div class="hero-grid">
+            <p class="lead">
+              i study how people use ai products, when they trust them, and
+              whether their answers hold up against the evidence. for the two
+              projects below, i built the ai part myself so i could check its
+              answers against their sources.
+            </p>
+            <p>
+              my background is in psychology, which is why my work starts with
+              people. i've run diary studies at njit, worked on navigation and
+              vendor usability at asapp healthcare, and built an ai-assisted
+              research dashboard during my ux research internship at fiserv.
+            </p>
+            <figure class="portrait">
+              <img src="images/bridget-picture.webp" alt="Bridget McTiernan" width="504" height="724" />
+              <figcaption>hci · njit · class of 2027</figcaption>
+            </figure>
+          </div>
         </div>
-        <img
-          class="portrait"
-          src="images/bridget-picture.webp"
-          alt="Bridget McTiernan"
-          width="504"
-          height="724"
-        />
       </section>
 
-      <section class="wrap" id="work" aria-labelledby="work-title">
-        <h2 id="work-title">work</h2>
+      <div id="work">
+        <section class="band teal" aria-labelledby="throughline-title">
+          <div class="in">
+            <p class="vlabel">01 · individual project</p>
+            <div class="project">
+              <figure class="shot">
+                <img src="images/throughline-chat.webp" width="1680" height="940" loading="lazy"
+                  alt="Throughline's chat for the fictional client Jenny Alvarez. An answer about trouble sleeping ends in the citation S06-C010, and the panel beside it shows that session 6 passage word for word." />
+              </figure>
+              <div>
+                <p class="meta">live · built for is 373</p>
+                <h2 id="throughline-title">throughline</h2>
+                <p class="summary">
+                  an ai app that answers a therapist's questions about a client
+                  using only that client's session transcripts, linking every
+                  claim to the passage it came from.
+                </p>
+                <p class="note">
+                  it's an ai harness: it splits six fictional transcripts into
+                  passages, gives the model only the ones that match a question,
+                  and checks each cited sentence before the therapist sees it.
+                </p>
+                <ul class="links">
+                  <li><a href="throughline.html">read the case study →</a></li>
+                  <li><a href="https://rag.bmctiernan.com/demo">try a sample answer</a></li>
+                  <li><a href="https://github.com/mcbridgeee/is373-rag-app">code</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <article class="feature" aria-labelledby="throughline-title">
-          <p class="status">in progress</p>
-          <h3 id="throughline-title">throughline</h3>
-          <p class="summary">
-            an ai app that answers a therapist's questions about a client using
-            only that client's session transcripts, linking every claim to the
-            passage it came from.
-          </p>
-          <p>
-            i lead with this project because the two ai-focused
-            <a href="https://github.com/mcbridgeee/is373-individual-planning/blob/main/1-portfolio-career.md#employer-posting-records">internships i studied</a>,
-            google's forward deployed engineering intern and servicenow's ux
-            research internship, both ask for checking ai output against its
-            source data, which is exactly what throughline is built to test.
-          </p>
-          <p>
-            when the transcripts don't cover something, the app says so instead
-            of guessing, because an invented detail in a clinical record could
-            mislead the next person who reads it. i designed it for is 373 and
-            host it on my own server, and i'm now checking whether each cited
-            passage actually supports the claim it's attached to. it runs on
-            six fictional transcripts, so no real client data is involved.
-          </p>
-          <ul class="links">
-            <li><a href="throughline.html">read the case study</a></li>
-            <li><a href="https://rag.bmctiernan.com/demo">sample answer</a> (no sign-in)</li>
-            <li><a href="https://rag.bmctiernan.com">live app</a> (sign-in; demo account on request)</li>
-            <li><a href="https://github.com/mcbridgeee/is373-rag-app">code</a></li>
-            <li><a href="https://github.com/mcbridgeee/is373-rag-app/blob/main/SPEC.md">decisions and checks</a></li>
+        <section class="band yellow" aria-labelledby="group-title">
+          <div class="in">
+            <p class="vlabel">02 · team project</p>
+            <div class="project">
+              <figure class="shot">
+                <img src="images/course-reference-search.webp" width="1280" height="900" loading="lazy"
+                  alt="The course reference search page. The question 'How do I save my changes with a message?' finds the git commit entry both by meaning and by exact words, with a link to its source section." />
+              </figure>
+              <div>
+                <p class="meta">live · built with ann and dhruvi</p>
+                <h2 id="group-title">is 373 course reference</h2>
+                <p class="summary">
+                  a course reference where ai drafts cheat sheet entries from
+                  class material, and a teammate approves each one before
+                  students can search it.
+                </p>
+                <p class="note">
+                  my part: i built and host the app, including the review queue,
+                  the search page and my own version of the import and ai
+                  drafting steps.
+                </p>
+                <ul class="links">
+                  <li><a href="team-project.html">read the case study →</a></li>
+                  <li><a href="https://cheatsheet.bmctiernan.com">try it</a></li>
+                  <li><a href="https://github.com/mcbridgeee/is373-group-course-reference">code</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="dark" aria-labelledby="research-title">
+        <div class="in">
+          <h2 id="research-title">research and design</h2>
+          <p class="sub">earlier studies and design work. full case studies live on my main site.</p>
+          <ul class="research">
+            <li>
+              <a href="https://bridgetmctiernan.com/user-research-assistant/">
+                <img src="images/user-research-assistant.webp" alt="" width="1024" height="576" loading="lazy" />
+                <h3>ux research repository</h3>
+                <p>an ai-assisted dashboard i designed and built at fiserv so product teams can ask questions of research.</p>
+                <p class="meta">internship · case study →</p>
+              </a>
+            </li>
+            <li>
+              <a href="https://bridgetmctiernan.com/dinner-diaries/">
+                <img src="images/dinner-diaries-thumbnail.webp" alt="" width="1024" height="542" loading="lazy" />
+                <h3>dinner diaries</h3>
+                <p>a week-long diary study asking whether what's on your plate says anything about your day.</p>
+                <p class="meta">diary study · case study →</p>
+              </a>
+            </li>
+            <li>
+              <a href="https://bridgetmctiernan.com/diary-studies/">
+                <img src="images/reading-behaviors.webp" alt="" width="1024" height="495" loading="lazy" />
+                <h3>student reading behaviors</h3>
+                <p>a diary study of how reading fits into student life.</p>
+                <p class="meta">diary study · case study →</p>
+              </a>
+            </li>
+            <li>
+              <a href="https://bridgetmctiernan.com/date-a-log/">
+                <img src="images/date-a-log.webp" alt="" width="1024" height="619" loading="lazy" />
+                <h3>date-a-log</h3>
+                <p>my first design jam, a 10-hour sprint in which our team made the finals.</p>
+                <p class="meta">design jam · case study →</p>
+              </a>
+            </li>
           </ul>
-        </article>
-
-        <article class="feature" aria-labelledby="group-title">
-          <p class="status">in progress</p>
-          <h3 id="group-title">is 373 course reference (team project)</h3>
-          <p class="summary">
-            a shared reference where ai drafts cheat sheet and glossary entries
-            from permitted course sources, a teammate approves, edits or rejects
-            each draft, and only approved entries publish with their sources.
-          </p>
-          <p>
-            my part so far: i set up the shared
-            <a href="https://github.com/mcbridgeee/is373-group-course-reference/blob/main/docs/contributions.md#bridget-mctiernan">record</a>,
-            drafted the plan, and checked all five course sources on november
-            17, which led me to correct three of them.
-          </p>
-          <ul class="links">
-            <li><a href="team-project.html">read the case study</a></li>
-            <li><a href="https://github.com/mcbridgeee/is373-group-course-reference">project record</a></li>
-          </ul>
-        </article>
-
-        <h3 class="subhead">research and design projects</h3>
-        <p class="note">full case studies live on my main site.</p>
-        <ul class="cards">
-          <li class="card">
-            <img src="images/user-research-assistant.webp" alt="" width="1024" height="576" loading="lazy" />
-            <h4>ux research repository</h4>
-            <p>
-              during my ux research internship at fiserv, i designed and built
-              an ai-assisted dashboard in python that lets product teams ask
-              questions of research directly.
-            </p>
-            <a href="https://bridgetmctiernan.com/user-research-assistant/">read the case study<span class="visually-hidden">: ux research repository</span></a>
-          </li>
-          <li class="card">
-            <img src="images/dinner-diaries-thumbnail.webp" alt="" width="1024" height="542" loading="lazy" />
-            <h4>dinner diaries</h4>
-            <p>
-              a week-long diary study asking whether what's on your plate says
-              anything about the day you had.
-            </p>
-            <a href="https://bridgetmctiernan.com/dinner-diaries/">read the case study<span class="visually-hidden">: dinner diaries</span></a>
-          </li>
-          <li class="card">
-            <img src="images/reading-behaviors.webp" alt="" width="1024" height="495" loading="lazy" />
-            <h4>student reading behaviors</h4>
-            <p>
-              a diary study of how reading fits into student life, and what that
-              means for designing digital reading products.
-            </p>
-            <a href="https://bridgetmctiernan.com/diary-studies/">read the case study<span class="visually-hidden">: student reading behaviors</span></a>
-          </li>
-          <li class="card">
-            <img src="images/date-a-log.webp" alt="" width="1024" height="619" loading="lazy" />
-            <h4>date-a-log</h4>
-            <p>
-              my first design jam, a 10-hour sprint in which our team was
-              selected as a finalist.
-            </p>
-            <a href="https://bridgetmctiernan.com/date-a-log/">read the case study<span class="visually-hidden">: date-a-log</span></a>
-          </li>
-        </ul>
+        </div>
       </section>
 
-      <section class="wrap contact" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">contact</h2>
-        <p>
-          i'm open to research collaborations and happy to talk about ux
-          research on ai products, so email is the best way to reach me.
-        </p>
-        <ul class="links contact-links">
-          <li><a href="mailto:bridgetmctiernan@protonmail.com">bridgetmctiernan@protonmail.com</a></li>
-          <li><a href="https://www.linkedin.com/in/bridget-mctiernan/">linkedin</a></li>
-          <li><a href="https://github.com/mcbridgeee">github</a></li>
-          <li><a href="resume.pdf">résumé (pdf)</a></li>
-        </ul>
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="in">
+          <h2 id="contact-title">say hi on linkedin.</h2>
+          <div>
+            <p>
+              linkedin is the fastest way to reach me. to ask a question or
+              request my résumé, you can also fill out a short form on github;
+              it's public, so please leave out your email and phone number.
+            </p>
+            <ul class="links">
+              <li><a href="https://www.linkedin.com/in/bridget-mctiernan/">linkedin →</a></li>
+              <li><a href="https://github.com/mcbridgeee/is373-portfolio/issues/new?template=contact.yml">message or résumé request</a></li>
+              <li><a href="https://github.com/mcbridgeee">github</a></li>
+            </ul>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer class="wrap site-footer">
-      <p>
-        built for is 373 at njit, fall 2026. the team case study will be
-        updated after our december 11 build, and the design may change after
-        peer testing.
-      </p>
+    <footer class="site-footer">
+      <div class="in"><p>built for is 373 at njit, fall 2026.</p></div>
     </footer>
   </body>
 </html>

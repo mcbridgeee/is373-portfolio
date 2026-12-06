@@ -3,92 +3,162 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Team project case study · Bridget McTiernan</title>
-    <meta name="description" content="A course reference where AI drafts entries from IS 373 sources and a teammate reviews each one before it is published." />
+    <title>IS 373 course reference · case study · Bridget McTiernan</title>
+    <meta name="description" content="A team-built course reference where AI drafts entries from class material and a teammate approves each one before it is published." />
+    <link rel="preload" href="fonts/libre-caslon-text-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <a class="skip" href="#main">skip to content</a>
 
     <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="name" href="index.html">bridget mctiernan</a>
+      <div class="in">
+        <a href="index.html">bridget mctiernan</a>
         <nav aria-label="Main">
           <ul>
             <li><a href="index.html#work">work</a></li>
             <li><a href="index.html#contact">contact</a></li>
-            <li><a href="resume.pdf">résumé</a></li>
           </ul>
         </nav>
       </div>
     </header>
 
-    <main id="main" class="wrap case-study">
-      <p class="eyebrow">case study · team project · is 373, fall 2026</p>
-      <h1>is 373 course reference</h1>
-      <p class="status">in progress</p>
-      <p class="lead">
-        a shared reference where ai drafts cheat sheet and glossary entries from
-        permitted course sources, a teammate approves, edits or rejects each
-        draft, and only approved entries publish with their sources.
-      </p>
-      <ul class="links">
-        <li><a href="https://github.com/mcbridgeee/is373-group-course-reference">project record</a></li>
-        <li><a href="https://github.com/mcbridgeee/is373-group-course-reference/blob/main/docs/plan.md">plan</a></li>
-        <li><a href="https://github.com/mcbridgeee/is373-group-course-reference/blob/main/docs/contributions.md">who did what</a></li>
-      </ul>
+    <main id="main">
+      <header class="case-hero yellow">
+        <div class="in">
+          <p class="meta">02 · team project · live · is 373, fall 2026</p>
+          <h1>is 373 course reference</h1>
+          <p class="lead">
+            a course reference where ai drafts cheat sheet entries from class
+            material, and a teammate approves each one before students can
+            search it.
+          </p>
+          <dl class="facts">
+            <div><dt>team</dt><dd>ann, dhruvi and me</dd></div>
+            <div><dt>my role</dt><dd>built and host the app; review queue, search, import and drafting</dd></div>
+            <div><dt>source</dt><dd>the course's s01 survival guide</dd></div>
+            <div><dt>stack</dt><dd>fastapi, sqlite, minilm search, groq drafting</dd></div>
+          </dl>
+          <ul class="links">
+            <li><a href="https://cheatsheet.bmctiernan.com">try it →</a></li>
+            <li><a href="https://github.com/mcbridgeee/is373-group-course-reference">code and project record</a></li>
+            <li><a href="https://github.com/mcbridgeee/is373-group-course-reference/blob/main/docs/contributions.md">who did what</a></li>
+          </ul>
+        </div>
+      </header>
 
-      <section aria-labelledby="problem">
-        <h2 id="problem">the problem</h2>
-        <p>
-          is 373 material is spread across canvas, several course sites and
-          many github repositories, so finding one forgotten command or what a
-          term like "traefik" means can take a dozen pages. our team, ann,
-          dhruvi and i, asked whether ai could turn the course's own material
-          into a reference students can trust, as long as every entry links to
-          its source and a person checks it before it's published.
-        </p>
-      </section>
+      <div class="in">
+        <figure class="bigshot">
+          <img src="images/course-reference-search.webp" width="1280" height="900"
+            alt="The course reference search page. The question 'How do I save my changes with a message?' finds the git commit entry both by meaning and by exact words, with a link to its source section." />
+          <figcaption>
+            searching in your own words finds git commit by meaning and by exact
+            words, and the entry links to the section of the course source it
+            came from.
+          </figcaption>
+        </figure>
 
-      <section aria-labelledby="approach">
-        <h2 id="approach">our approach</h2>
-        <p>
-          we compared letting ai publish entries directly with having ai draft
-          them for a teammate to review. we chose review, because a badly
-          explained git or docker command can break a student's project or
-          server, which makes trust more important than speed here. students
-          search the approved entries in their own words, and each glossary
-          entry links to related terms that were reviewed like any other entry.
-        </p>
-      </section>
+        <div class="case-body">
+          <nav class="rail" aria-label="On this page">
+            <ol>
+              <li><a href="#problem">01 problem</a></li>
+              <li><a href="#built">02 what we built</a></li>
+              <li><a href="#checks">03 how i checked it</a></li>
+              <li><a href="#part">04 my part</a></li>
+              <li><a href="#status">05 where it stands</a></li>
+            </ol>
+          </nav>
 
-      <section aria-labelledby="part">
-        <h2 id="part">my part</h2>
-        <p>
-          i set up the shared record and drafted the plan, including the two
-          approaches, the search choice, one source traced from import to
-          answer, and the evaluation questions. when i checked all five course
-          sources on november 17, two didn't hold what the plan assumed and a
-          third had moved to a new address, so i corrected all three before
-          anything was built. in the build, i own
-          the review queue, publishing and the student-facing search page,
-          and i review ann's import work. ann owns importing sources and
-          catching duplicates, and dhruvi owns the ai drafting.
-        </p>
-      </section>
+          <div class="content">
+            <section id="problem" aria-labelledby="problem-title">
+              <h2 id="problem-title"><span class="meta">01</span>the problem</h2>
+              <p>
+                is 373 material is spread across canvas, several course sites
+                and many github repositories, so finding one forgotten command or
+                what a term like "traefik" means can take a dozen pages. our
+                team asked whether ai could turn the course's own material into a
+                reference students can trust, as long as every entry links to
+                its source and a person checks it before it's published.
+              </p>
+            </section>
 
-      <section aria-labelledby="status">
-        <h2 id="status">where it stands</h2>
-        <p>
-          the plan was reviewed by all three of us and agreed on november 17.
-          the build is due december 11, so this page will be updated with what
-          we built, how we checked it and what changed after review.
-        </p>
+            <section id="built" aria-labelledby="built-title">
+              <h2 id="built-title"><span class="meta">02</span>what we built</h2>
+              <p>
+                the app is an ai harness with a person as the checkpoint.
+                because a badly explained git or docker command can break a
+                student's project or server, nothing the model writes is public
+                until a teammate approves it.
+              </p>
+              <ol class="flow">
+                <li><b>import</b>a course source is split into sections</li>
+                <li><b>draft</b>the model drafts entries from each section</li>
+                <li class="person"><b>review</b>a teammate approves, edits or rejects each draft</li>
+                <li><b>publish</b>only approved entries go public</li>
+                <li><b>search</b>students search in their own words; each entry links to its section</li>
+              </ol>
+            </section>
+
+            <section id="checks" aria-labelledby="checks-title">
+              <h2 id="checks-title"><span class="meta">03</span>how i checked it</h2>
+              <div class="callout">
+                <p>
+                  when i searched for a git command in my own words, vector
+                  search scored the right entry 0.298, just under the 0.30
+                  cutoff, so it didn't appear.
+                </p>
+              </div>
+              <p>
+                the command text was pulling the score down, so i changed search
+                to compare questions with what a command does and why, and the
+                same question then scored 0.51. drafting also stopped on the
+                server when the model rejected one section, so i made it skip
+                that section and keep going.
+              </p>
+            </section>
+
+            <section id="part" aria-labelledby="part-title">
+              <h2 id="part-title"><span class="meta">04</span>my part and help received</h2>
+              <p>
+                i set up the shared record, wrote the plan and built the app's
+                base: the database, the reviewer sign-in and review queue, the
+                search page and hosting on my own server. the import and drafting
+                steps were assigned to ann and dhruvi, and since prof. williams
+                suggested that partners each build a version and compare them, i
+                built my own version of both so the whole process could run end
+                to end. ann and dhruvi reviewed the plan in
+                <a href="https://github.com/mcbridgeee/is373-group-course-reference/issues/1">issue #1</a>
+                and
+                <a href="https://github.com/mcbridgeee/is373-group-course-reference/issues/2">issue #2</a>.
+                claude, an ai coding assistant, wrote most of the code from my
+                plan.
+              </p>
+            </section>
+
+            <section id="status" aria-labelledby="status-title">
+              <h2 id="status-title"><span class="meta">05</span>where it stands</h2>
+              <p>
+                the first course source produced 24 ai drafts, which are waiting
+                for review. next, i'm reviewing them so the search page has
+                checked entries to show.
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <section class="next teal" aria-label="Next project">
+        <div class="in">
+          <a href="throughline.html">
+            <span><span class="meta">next · 01 · individual project</span><span class="title">throughline</span></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </section>
     </main>
 
-    <footer class="wrap site-footer">
-      <p><a href="index.html#work">back to all work</a></p>
+    <footer class="site-footer">
+      <div class="in"><p>built for is 373 at njit, fall 2026.</p></div>
     </footer>
   </body>
 </html>

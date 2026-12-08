@@ -40,10 +40,21 @@
               vendor usability at asapp healthcare, and built an ai-assisted
               research dashboard during my ux research internship at fiserv.
             </p>
-            <figure class="portrait">
-              <img src="images/bridget-picture.webp" alt="Bridget McTiernan" width="504" height="724" />
-              <figcaption>hci · njit · class of 2027</figcaption>
-            </figure>
+            <div class="photos" role="button" tabindex="0" aria-label="Two photos of Bridget. Press Enter to swap which one is on top.">
+              <div class="photo">
+                <figure class="portrait">
+                  <img src="images/bridget-picture.webp" alt="Bridget holding her guinea pig" width="504" height="724" draggable="false" />
+                  <figcaption>me + my guinea pig</figcaption>
+                </figure>
+              </div>
+              <div class="photo">
+                <figure class="portrait">
+                  <img src="images/bridget-headshot.webp" alt="Bridget McTiernan" width="504" height="670" draggable="false" />
+                  <figcaption>hci · njit · class of 2027</figcaption>
+                </figure>
+              </div>
+              <p class="photos-hint" aria-hidden="true">drag or toss · click to swap</p>
+            </div>
           </div>
         </div>
       </section>
@@ -176,5 +187,6 @@
     <footer class="site-footer">
       <div class="in"><p>built for is 373 at njit, fall 2026.</p></div>
     </footer>
+    <script src="photos.js" defer></script>
   </body>
 </html>

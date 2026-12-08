@@ -37,7 +37,7 @@
             <div><dt>team</dt><dd>ann, dhruvi and me</dd></div>
             <div><dt>my role</dt><dd>built and host the app; review queue, search, import and drafting</dd></div>
             <div><dt>source</dt><dd>the course's s01 survival guide</dd></div>
-            <div><dt>stack</dt><dd>fastapi, sqlite, minilm search, groq drafting</dd></div>
+            <div><dt>stack</dt><dd>fastapi, sqlite + sqlite-vec vector search, minilm embeddings, groq, docker, traefik</dd></div>
           </dl>
           <ul class="links">
             <li><a href="https://cheatsheet.bmctiernan.com">try it →</a></li>
@@ -49,12 +49,12 @@
 
       <div class="in">
         <figure class="bigshot">
-          <img src="images/course-reference-search.webp" width="1280" height="900"
-            alt="The course reference search page. The question 'How do I save my changes with a message?' finds the git commit entry both by meaning and by exact words, with a link to its source section." />
+          <img src="images/course-reference-chat.webp" width="1280" height="880"
+            alt="The cheat sheet chat. Asked 'What is a pull request?', it answers from 2 passages of the class material, cites both, labels the answer as written by AI and not reviewed, and shows the cited section of the S01 survival guide in a sources panel." />
           <figcaption>
-            searching in your own words finds git commit by meaning and by exact
-            words, and the entry links to the section of the course source it
-            came from.
+            ask in your own words: the answer comes only from the course source,
+            cites the passages it used, and says plainly when a person hasn't
+            reviewed it yet.
           </figcaption>
         </figure>
 

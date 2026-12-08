@@ -1,4 +1,4 @@
-// Hero photo stack: drag or toss either photo; a click (or Enter) sends the top photo to the back.
+// Hero photo stack: drag or toss either photo; a click (or the hidden swap button) sends the top photo to the back.
 (() => {
   const stack = document.querySelector(".photos");
   if (!stack) return;
@@ -94,8 +94,6 @@
     c.el.addEventListener("pointercancel", end);
   });
 
-  stack.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); swap(); }
-  });
+  stack.querySelector(".photos-swap")?.addEventListener("click", swap);
   addEventListener("resize", () => cards.forEach((c) => { clamp(c); draw(c); }));
 })();

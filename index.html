@@ -40,10 +40,22 @@
               vendor usability at asapp healthcare, and built an ai-assisted
               research dashboard during my ux research internship at fiserv.
             </p>
-            <figure class="portrait">
-              <img src="images/bridget-picture.webp" alt="Bridget McTiernan" width="504" height="724" />
-              <figcaption>hci · njit · class of 2027</figcaption>
-            </figure>
+            <div class="photos">
+              <button type="button" class="photos-swap">swap which photo is on top</button>
+              <div class="photo">
+                <figure class="portrait">
+                  <img src="images/bridget-picture.webp" alt="Bridget holding her guinea pig" width="504" height="724" draggable="false" />
+                  <figcaption>me + my guinea pig</figcaption>
+                </figure>
+              </div>
+              <div class="photo">
+                <figure class="portrait">
+                  <img src="images/bridget-headshot.webp" alt="Bridget McTiernan" width="504" height="670" draggable="false" />
+                  <figcaption>hci · njit · class of 2027</figcaption>
+                </figure>
+              </div>
+              <p class="photos-hint" aria-hidden="true">drag or toss · click to swap</p>
+            </div>
           </div>
         </div>
       </section>
@@ -86,8 +98,8 @@
             <p class="vlabel">02 · team project</p>
             <div class="project">
               <figure class="shot">
-                <img src="images/course-reference-search.webp" width="1280" height="900" loading="lazy"
-                  alt="The course reference search page. The question 'How do I save my changes with a message?' finds the git commit entry both by meaning and by exact words, with a link to its source section." />
+                <img src="images/cheat-sheet-chat.webp" width="1280" height="985" loading="lazy"
+                  alt="The cheat sheet's chat home screen: 'Your code cheat sheet.' with three example questions, a box to ask an IS373 question, and a choice to search by meaning or exact words." />
               </figure>
               <div>
                 <p class="meta">live · built with ann and dhruvi</p>
@@ -176,5 +188,6 @@
     <footer class="site-footer">
       <div class="in"><p>built for is 373 at njit, fall 2026.</p></div>
     </footer>
+    <script src="photos.js" defer></script>
   </body>
 </html>

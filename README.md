@@ -2,7 +2,7 @@
 
 My class portfolio for IS 373 at NJIT: a static home page plus a case study for each class project (Throughline and the team course reference), each with a link to try it and a link to the code. Contact goes through LinkedIn or a GitHub issue form, so no email address or résumé is posted on the site.
 
-- **Live site:** [published with GitHub Pages from `main`](https://mcbridgeee.github.io/is373-portfolio/)
+- **Live site:** (https://mcbridgeee.github.io/is373-portfolio/)
 - **Planning record:** [is373-individual-planning, section 1](https://github.com/mcbridgeee/is373-individual-planning/blob/main/1-portfolio-career.md)
 - **Status:** Final demo version. Both projects are live and linked from the home page.
 
